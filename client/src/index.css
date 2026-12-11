@@ -1,0 +1,57 @@
+﻿@import "tailwindcss";
+
+:root {
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'DM Sans', sans-serif;
+  color: #1f1414;
+  background-color: #ffffff;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #1f1414;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.font-luxury {
+  font-family: var(--font-serif);
+}
+
+button, a {
+  cursor: pointer;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotateY(-4deg); }
+  50% { transform: translateY(-10px) rotateY(4deg); }
+}
+
+.animate-float-3d {
+  animation: floatSlow 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.card-3d-stage {
+  perspective: 1100px;
+}
+
+.card-3d-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fdfafa;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2c6c6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #881337;
+}
