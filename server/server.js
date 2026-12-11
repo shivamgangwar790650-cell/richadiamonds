@@ -14,11 +14,12 @@ const orderRoutes = require("./routes/orderRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
+app.set("trust proxy", 1);
 connectDB();
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (process.env.CLIENT_URL || "http://localhost:5173").split(",").map(u => u.trim()),
     credentials: true
 }));
 app.use(express.json({ limit: "10kb" }));
@@ -49,3 +50,4 @@ app.use("/api/payment", paymentRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Richa Diamond Server running on http://localhost:${PORT}`));
+

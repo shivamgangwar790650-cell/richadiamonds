@@ -41,7 +41,7 @@ router.get("/", async (req, res) => {
 
 router.post("/upload", requireAdmin, upload.single("image"), (req, res) => {
     if (!req.file) return res.status(400).json({ success: false, message: "No image uploaded." });
-    const imageUrl = `http://localhost:${process.env.PORT || 5000}/uploads/${req.file.filename}`;
+    const imageUrl = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
     res.json({ success: true, imageUrl });
 });
 
@@ -99,3 +99,4 @@ router.delete("/:id", requireAdmin, async (req, res) => {
 });
 
 module.exports = router;
+

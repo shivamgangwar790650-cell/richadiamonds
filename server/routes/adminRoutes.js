@@ -17,7 +17,7 @@ const createToken = (admin) => jwt.sign({ id: admin._id, accountType: "admin" },
 const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: 8 * 60 * 60 * 1000
 };
 
@@ -50,8 +50,9 @@ router.get("/me", requireAdmin, (req, res) => {
 });
 
 router.post("/logout", (req, res) => {
-    res.clearCookie("admin_token", { httpOnly: true, sameSite: "lax" });
+    res.clearCookie("admin_token", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: process.env.NODE_ENV === "production" ? "none" : "lax" });
     res.json({ success: true, message: "Admin logged out." });
 });
 
 module.exports = router;
+
