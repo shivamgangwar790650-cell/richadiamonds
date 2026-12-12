@@ -12,7 +12,7 @@ const authenticate = (model, cookieName, expectedRole = null) => {
                 return res.status(401).json({ success: false, message: "Authentication required." });
             }
 
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            const decoded = jwt.verify(token, (process.env.JWT_SECRET || "richa_diamond_fallback_jwt_secret_key_2026_secure"));
             if (decoded.accountType !== model.modelName.toLowerCase()) {
                 return res.status(403).json({ success: false, message: "Invalid account type." });
             }
