@@ -5,7 +5,7 @@ const { requireUser } = require("../middleware/auth");
 
 const router = express.Router();
 
-const createToken = (user) => jwt.sign({ id: user._id, accountType: "user" }, process.env.JWT_SECRET, { expiresIn: "1d" });
+const createToken = (user) => jwt.sign({ id: user._id, accountType: "user" }, (process.env.JWT_SECRET || "richa_diamond_fallback_jwt_secret_key_2026_secure"), { expiresIn: "1d" });
 
 const cookieOptions = {
     httpOnly: true,

@@ -12,7 +12,7 @@ const adminLimiter = rateLimit({
     message: { success: false, message: "Too many login attempts. Try again later." }
 });
 
-const createToken = (admin) => jwt.sign({ id: admin._id, accountType: "admin" }, process.env.JWT_SECRET, { expiresIn: "8h" });
+const createToken = (admin) => jwt.sign({ id: admin._id, accountType: "admin" }, (process.env.JWT_SECRET || "richa_diamond_fallback_jwt_secret_key_2026_secure"), { expiresIn: "8h" });
 
 const cookieOptions = {
     httpOnly: true,
