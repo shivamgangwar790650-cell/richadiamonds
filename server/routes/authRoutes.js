@@ -34,8 +34,10 @@ router.post("/register", async (req, res) => {
             password,
             phone: phone?.trim() || ""
         });
-        res.cookie("user_token", createToken(user), cookieOptions);
+        const token = createToken(user);
+        res.cookie("user_token", token, cookieOptions);
         res.status(201).json({
+            token,
             success: true,
             message: "Registration successful.",
             user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
@@ -55,8 +57,10 @@ router.post("/login", async (req, res) => {
         if (!user || !user.isActive || !(await user.comparePassword(password))) {
             return res.status(401).json({ success: false, message: "Invalid email or password." });
         }
-        res.cookie("user_token", createToken(user), cookieOptions);
+        const token = createToken(user);
+        res.cookie("user_token", token, cookieOptions);
         res.json({
+            token,
             success: true,
             message: "Login successful.",
             user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
@@ -79,4 +83,5 @@ router.post("/logout", (req, res) => {
 });
 
 module.exports = router;
+
 

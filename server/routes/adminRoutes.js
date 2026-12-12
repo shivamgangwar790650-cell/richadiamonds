@@ -31,8 +31,10 @@ router.post("/login", adminLimiter, async (req, res) => {
         if (!admin || !admin.isActive || !(await admin.comparePassword(password))) {
             return res.status(401).json({ success: false, message: "Invalid admin credentials." });
         }
-        res.cookie("admin_token", createToken(admin), cookieOptions);
+        const token = createToken(admin);
+        res.cookie("admin_token", token, cookieOptions);
         res.json({
+            token,
             success: true,
             message: "Admin login successful.",
             admin: { id: admin._id, name: admin.name, email: admin.email, role: admin.role }
@@ -55,4 +57,5 @@ router.post("/logout", (req, res) => {
 });
 
 module.exports = router;
+
 
