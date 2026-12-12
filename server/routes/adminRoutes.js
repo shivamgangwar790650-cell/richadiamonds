@@ -39,8 +39,7 @@ router.post("/login", adminLimiter, async (req, res) => {
             message: "Admin login successful.",
             admin: { id: admin._id, name: admin.name, email: admin.email, role: admin.role }
         });
-    } catch {
-        res.status(500).json({ success: false, message: "Admin login failed." });
+    } catch (err) { console.error("AUTH ERROR:", err); res.status(500).json({ success: false, message: "Admin login failed. (" + err.message + ")" });
     }
 });
 

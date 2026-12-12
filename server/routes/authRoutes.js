@@ -42,8 +42,7 @@ router.post("/register", async (req, res) => {
             message: "Registration successful.",
             user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
         });
-    } catch (error) {
-        res.status(500).json({ success: false, message: "Registration failed." });
+    } catch (err) { console.error("AUTH ERROR:", err); res.status(500).json({ success: false, message: "Registration failed. (" + err.message + ")" });
     }
 });
 
@@ -65,8 +64,7 @@ router.post("/login", async (req, res) => {
             message: "Login successful.",
             user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
         });
-    } catch {
-        res.status(500).json({ success: false, message: "Login failed." });
+    } catch (err) { console.error("AUTH ERROR:", err); res.status(500).json({ success: false, message: "Login failed. (" + err.message + ")" });
     }
 });
 
