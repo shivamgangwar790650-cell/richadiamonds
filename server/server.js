@@ -18,8 +18,18 @@ app.set("trust proxy", 1);
 connectDB();
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+const allowedOrigins = [
+    ...(process.env.CLIENT_URL || "").split(",").map(u => u.trim().replace(/\/$/, "")),
+    "https://richadiamonds.com",
+    "https://www.richadiamonds.com",
+    "http://localhost:5173"
+].filter(Boolean);
+
 app.use(cors({
-    origin: (process.env.CLIENT_URL || "http://localhost:5173").split(",").map(u => u.trim()),
+    origin: (origin, cb) => {
+        if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) return cb(null, true);
+        return cb(null, false);
+    },
     credentials: true
 }));
 app.use(express.json({ limit: "10kb" }));
